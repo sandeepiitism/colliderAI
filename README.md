@@ -279,49 +279,8 @@ This is a **model-to-model** throughput/latency comparison, not a measured speed
 
 Sources: [training cost CSV](results/training_cost.csv) · [inference latency CSV](results/inference_latency.csv).
 
-## 8. Conclusions and limitations
 
-- Under this matched 10-epoch pilot protocol, FNO is the strongest measured baseline for field prediction and model-only computing efficiency. It achieves better mean event-wise RMSE for five of six fields on the fresh test set.
-- The fine-tuned pretrained Poseidon-T remains competitive in temperature prediction and improves upon FNO's validity-mask IoU. It also performs better on eight of 30 fresh test collisions.
-- Both models substantially improve field prediction over persistence. However, persistence is a stronger validity-mask baseline than either network on this dataset.
-- The result neither demonstrates that pretraining provides no benefit nor isolates the effect of pretraining. The optional randomly initialized scOT control was not executed in this run.
-- The study uses one peripheral centrality archive, one seed, a single 0.4 → 0.8 fm/c transition and an incomplete stored hydrodynamic state. No multi-time-rollout stability, conservation-law validity, experimental-observable agreement, cross-system generalization or full solver speedup has been demonstrated.
-- The next controlled comparison should use multiple seeds and identical test splits, while avoiding test-driven hyperparameter tuning or selecting favourable individual events as headline evidence.
-
-## 9. Next experiments
-
-1. Compare pretrained and randomly initialized scOT with identical architectures and training data to isolate the value of pretraining.
-2. Use validation-only tuning of model-specific learning rates and training duration, including the longer Poseidon-T fine-tuning schedule.
-3. Evaluate training-data efficiency across 16, 32, 64, 128 and 186 training events, preserving test splits.
-4. Extend to additional proper times and centrality bins, using independent event-group splits.
-5. Incorporate physically justified equation-of-state and conservation checks with a complete hydrodynamic state where available.
-6. Benchmark end-to-end MUSIC and AI workflows with known hardware, matched simulation conditions and training-cost amortization; use HPC for larger datasets, multi-seed runs and scaling studies.
-
-## 10. Reproducibility and exported artifacts
-
-The experiment was run using the companion `Experiment_02_FNO_vs_PoseidonT.ipynb` Google Colab notebook. The notebook is distributed separately. To reproduce the run, use a T4 GPU, `EPOCHS = 10`, `MAX_EVENTS = 256`, `SEED = 42`, `BATCH_SIZE = 1`, `RUN_SCRATCH_SCOT = False`, and the matching split and repository/model revisions above. Training and inference are executed in Colab; this GitHub README displays archived outputs statically.
-
-The accompanying `results/` folder includes every file from the supplied Colab results ZIP, unchanged. It does not contain model weights or optimizer checkpoints. To rerun training or serve a trained model, obtain the original notebook and preserve the best model checkpoints separately.
-
-| Artifact | Description |
-|---|---|
-| [Run manifest](results/run_manifest.json) | Settings, split provenance, data fingerprint and run identity |
-| [Event manifest](results/event_manifest.csv) | Complete collision IDs and split memberships |
-| [Normalization and split NPZ](results/normalization_and_split.npz) | Training statistics and event indices |
-| [Adapted model config](results/adapted_config.json) | Seven-channel Poseidon architecture |
-| [Hugging Face revision](results/hf_revision.json) · [Poseidon runtime](results/poseidon_runtime.json) | Checkpoint revision and legacy implementation runtime |
-| [Aggregate metrics](results/aggregate_metrics.csv) | All splits, all fields, event-mean and pooled errors |
-| [Per-event metrics](results/per_event_metrics.csv) | Individual collision metrics |
-| [Fresh test comparison](results/fresh_test_field_comparison.csv) | Field-wise MAE and RMSE |
-| [Paired summary](results/paired_temperature_summary.json) | Paired temperature analysis |
-| [Cell-level predictions](results/cell_level_predictions.csv) | Numerical values and masks |
-| [Training cost](results/training_cost.csv) · [Inference latency](results/inference_latency.csv) | Compute measurements |
-| [FNO loss history](results/fno_loss_history.csv) · [Poseidon-T loss history](results/poseidon_pretrained_loss_history.csv) | Epoch-level training logs |
-| [FNO training metadata](results/fno_training.json) · [Poseidon training metadata](results/poseidon_pretrained_training.json) | Full training history and timing |
-| [Training curves](results/learning_curves.png) · [Benchmark](results/fresh_test_benchmark.png) · [Paired events](results/paired_temperature_rmse.png) | Benchmark plots |
-| [Temperature](results/temperature_comparison.png) · [All fields](results/all_hydrodynamic_fields.png) · [Masks](results/mask_comparison.png) · [Latency](results/inference_latency.png) | Scientific figures |
-
-## 11. References
+## References
 
 1. Herde, M. et al. *Poseidon: Efficient Foundation Models for PDEs*. NeurIPS 2024. [Paper](https://arxiv.org/abs/2405.19101) · [Official code](https://github.com/camlab-ethz/poseidon) · [Poseidon-T model](https://huggingface.co/camlab-ethz/Poseidon-T).
 2. Stewart, D. and Putschke, J. *Fast prediction of the hydrodynamic QGP evolution in ultrarelativistic heavy-ion collisions using Fourier neural operators*. Physical Review C 113, 014904 (2026). [Preprint](https://arxiv.org/abs/2507.23598) · [Journal article](https://doi.org/10.1103/PhysRevC.113.014904).
