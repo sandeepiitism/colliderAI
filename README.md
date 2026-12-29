@@ -151,7 +151,7 @@ FNO improved to **2.990 MeV**, while Poseidon-T achieved **3.461 MeV** on the 30
 
 The paired RMSE difference was +0.471 MeV (95% bootstrap interval [0.277, 0.723] MeV), again favoring FNO. This motivated the next experiment: substantially expand the training data rather than simply increase epochs.
 
-![Experiment 03 spatial temperature predictions](assets/fig05_experiment03_temperature_fields.png)
+![Experiment 03 spatial temperature predictions](Nuclear_Hydrodynamics_result/assets/fig05_experiment03_temperature_fields.png)
 
 *Figure 1. Actual archived Experiment 03 spatial comparison for development event hydro_results_1874: MUSIC input and target, FNO and Poseidon-T predictions, and absolute errors. This is a historical result, not an Experiment 04 prediction.*
 
@@ -203,11 +203,11 @@ The initial validation loss was 0.975336, with temperature RMSE 30.135 MeV and s
 
 The selected checkpoint corresponds to epoch 7 because the selection criterion is the composite validation loss, rather than temperature RMSE alone. The epoch 8 temperature RMSE is lower, but its composite validation loss is slightly higher. The early-stopping counter was only 1/3 when the session disconnected; **early stopping did not terminate this run**. The eight completed epochs represent 40,000 training-event presentations, with 35,000 by the selected checkpoint.
 
-![Training and validation curves](assets/fig03_learning_curves.png)
+![Training and validation curves](Nuclear_Hydrodynamics_result/assets/fig03_learning_curves.png)
 
 *Figure 2. Experiment 03 shows separation between training and validation loss after its best checkpoint. Experiment 04 shows declining validation loss followed by a plateau within eight completed epochs. The validation composition and normalization differ, so absolute loss levels across the two panels are not a controlled comparison.*
 
-![Experiment 04 validation trajectories and learning rates](assets/fig04_experiment04_validation.png)
+![Experiment 04 validation trajectories and learning rates](Nuclear_Hydrodynamics_result/assets/fig04_experiment04_validation.png)
 
 *Figure 3. Reported Experiment 04 validation temperature error, mask IoU and differential learning-rate schedule. The dashed marker denotes the selected seventh epoch.*
 
@@ -224,7 +224,7 @@ The selected checkpoint corresponds to epoch 7 because the selection criterion i
 | Exp. 03 — Poseidon-T | 186 | 3.46100 | 2.78520 | 0.63817 |
 | **Exp. 04 — Poseidon-T** | **5,000** | **2.80099** | **2.25965** | **0.72556** |
 
-![Comparison across experiments](assets/fig01_development_benchmark.png)
+![Comparison across experiments](Nuclear_Hydrodynamics_result/assets/fig01_development_benchmark.png)
 
 *Figure 4. All trained models on the same 30 historical development events. Experiment 04 achieves the lowest recorded temperature errors and greatest recorded-support IoU, with a substantially larger training-data budget.*
 
@@ -250,7 +250,7 @@ Compared with the historical Experiment 03 FNO:
 
 The improved ranking also occurs on the reserved ten events, with RMSE 12.93% lower than Experiment 03 Poseidon-T and 7.36% lower than the historical FNO. These events have been evaluated previously; they are not a fresh independent test.
 
-![RMSE across both development sets](assets/fig02_two_development_sets.png)
+![RMSE across both development sets](Nuclear_Hydrodynamics_result/assets/fig02_two_development_sets.png)
 
 *Figure 5. The direction of RMSE improvement is consistent across the two preserved development subsets. Data are aggregate reported measurements, not simulated confidence intervals.*
 
@@ -312,16 +312,16 @@ The checkpoints and full original datasets are not bundled here. This research-n
 
 | Included artifact | Description |
 |---|---|
-| [Temperature benchmarks](data/temperature_benchmarks.csv) | Experiment 02–04 reported aggregate metrics on both evaluation subsets |
-| [Experiment 04 training history](data/experiment04_reported_training_history.csv) | Eight completed epochs, recorded validation metrics and learning rates |
-| [Experiment 04 checkpoint summary](data/experiment04_reported_checkpoint.json) | Recovered training status and selected checkpoint |
-| [Experiment 03 training history](data/experiment03_poseidon_history.csv) | Archived Poseidon-T training and validation curves |
-| [Exp. 02 manifest](data/experiment02_run_manifest.json) · [Exp. 03 manifest](data/experiment03_run_manifest.json) | Historical run configurations |
-| [Exp. 02 costs](data/experiment02_training_cost.csv) · [Exp. 03 costs](data/experiment03_training_cost.csv) | Archived training-time measurements |
-| [Exp. 02 latency](data/experiment02_inference_latency.csv) · [Exp. 03 latency](data/experiment03_inference_latency.csv) | Archived GPU latency measurements |
-| [Exp. 02 paired summary](data/experiment02_paired_temperature_summary.json) · [Exp. 03 paired summary](data/experiment03_paired_temperature_summary.json) | Archived paired temperature-error comparisons |
+| [Temperature benchmarks](Nuclear_Hydrodynamics_result/data/temperature_benchmarks.csv) | Experiment 02–04 reported aggregate metrics on both evaluation subsets |
+| [Experiment 04 training history](Nuclear_Hydrodynamics_result/data/experiment04_reported_training_history.csv) | Eight completed epochs, recorded validation metrics and learning rates |
+| [Experiment 04 checkpoint summary](Nuclear_Hydrodynamics_result/data/experiment04_reported_checkpoint.json) | Recovered training status and selected checkpoint |
+| [Experiment 03 training history](Nuclear_Hydrodynamics_result/data/experiment03_poseidon_history.csv) | Archived Poseidon-T training and validation curves |
+| [Exp. 02 manifest](Nuclear_Hydrodynamics_result/data/experiment02_run_manifest.json) · [Exp. 03 manifest](Nuclear_Hydrodynamics_result/data/experiment03_run_manifest.json) | Historical run configurations |
+| [Exp. 02 costs](Nuclear_Hydrodynamics_result/data/experiment02_training_cost.csv) · [Exp. 03 costs](Nuclear_Hydrodynamics_result/data/experiment03_training_cost.csv) | Archived training-time measurements |
+| [Exp. 02 latency](Nuclear_Hydrodynamics_result/data/experiment02_inference_latency.csv) · [Exp. 03 latency](Nuclear_Hydrodynamics_result/data/experiment03_inference_latency.csv) | Archived GPU latency measurements |
+| [Exp. 02 paired summary](Nuclear_Hydrodynamics_result/data/experiment02_paired_temperature_summary.json) · [Exp. 03 paired summary](Nuclear_Hydrodynamics_result/data/experiment03_paired_temperature_summary.json) | Archived paired temperature-error comparisons |
 
-To publish this research note on GitHub, keep the provided `README.md`, `assets/` and `data/` directories together so that all figures and CSV links resolve.
+Figures are stored in `Nuclear_Hydrodynamics_result/assets/` and supporting files in `Nuclear_Hydrodynamics_result/data/`.
 
 ## References
 
