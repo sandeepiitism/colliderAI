@@ -254,74 +254,7 @@ The improved ranking also occurs on the reserved ten events, with RMSE 12.93% lo
 
 *Figure 5. The direction of RMSE improvement is consistent across the two preserved development subsets. Data are aggregate reported measurements, not simulated confidence intervals.*
 
-### 6.3 Scientific interpretation
 
-The larger training pool exposes the model to more simulated hydrodynamic configurations. At the reported operating point, the new checkpoint predicts temperature more closely to MUSIC and identifies the recorded spatial support better than the previous Poseidon-T and historical FNO checkpoints. This makes Experiment 04 a meaningful milestone in our model-development programme.
-
-However, the experiment also changes dataset composition, normalization, occupancy-derived weighting, epoch count and the schedule horizon. Consequently, the measured improvement belongs to the **complete Experiment 04 training configuration**; the isolated causal contribution of dataset size is not yet established.
-
-No Experiment 04 event-level predictions, spatial temperature arrays or full evaluation archive were supplied for this research note. Its figures therefore reproduce the reported aggregate metrics and actual training history. Figure 1 is explicitly archived from Experiment 03. No synthetic Experiment 04 field maps or uncertainty estimates are presented.
-
-## 7. Computational performance and HPC relevance
-
-| Run | Training loop time | Median GPU inference (single event) |
-|---|---:|---:|
-| Exp. 02 — FNO, 10 epochs | 26.64 s | 2.41 ms |
-| Exp. 02 — Poseidon-T, 10 epochs | 488.49 s | 57.32 ms |
-| Exp. 03 — FNO, 30 epochs | 78.20 s | 2.51 ms |
-| Exp. 03 — Poseidon-T, 30 epochs | 1,473.57 s | 58.76 ms |
-| Exp. 04 — Poseidon-T, 8 completed epochs | 10,806.96 s (3.00 h) | Not measured comparably |
-
-The archived Experiment 02/03 latency results are from Colab Tesla T4 GPU runs; timings are not end-to-end MUSIC comparisons. Experiment 04 training times exclude separate validation loops and setup, and the recovery evaluation ran on CPU. A directly comparable GPU latency and MUSIC solver runtime were not reported. Therefore no MUSIC-to-AI speedup is claimed. FNO was substantially faster than Poseidon-T in the earlier GPU inference benchmark.
-
-The 5,000-event run demonstrates why HPC is relevant: expanding event pools, training scientific transformers, running controlled multi-seed benchmarks, and exploring additional collision configurations all increase compute requirements. The free-tier GPU disconnection also illustrates the practical value of persistent compute, distributed training and durable checkpoints.
-
-For the proposed NSM AI for Science project, the next HPC stage could use distributed data-parallel fine-tuning, parallel event preparation, checkpoint/restart, matched FNO training and measured inference throughput. HPC suitability should be quantified with actual GPU-hours, memory, scaling and cost, not assumed from model size alone.
-
-## 8. Milestone achieved and next scientific steps
-
-**Achieved:** a pretrained classical-fluid PDE model has been adapted to a narrow relativistic hydrodynamic prediction task; the historical 186-event FNO error has now been surpassed by a 5,000-event fine-tuned Poseidon-T on both previously evaluated subsets.
-
-**Not yet achieved:** a general nuclear-matter foundation model, a full MUSIC replacement, a speed advantage over FNO, or demonstrated prediction of experimental detector observables.
-
-The next research priorities are:
-
-1. Freeze the chosen checkpoint and evaluate once on the new, untouched Experiment 04 holdout, including performance by centrality.
-2. Train FNO on the same 5,000 events, with identical splits and metric definitions. Compare accuracy, parameter count, GPU time and inference cost; repeat over multiple seeds and report paired uncertainty.
-3. Compare pretrained versus randomly initialized Poseidon-T to quantify the value of pretraining. Use nested training-size subsets to establish the scaling curve.
-4. Evaluate energy density, pressure and flow as well as temperature, equation-of-state consistency and physical conservation residuals. Temperature alone does not validate complete hydrodynamics.
-5. Extend to other proper-time horizons and collision systems, test rollout stability, and ultimately examine final-state observables against independent data. Such work is necessary before calling this a general scientific foundation model for nuclear hydrodynamics.
-
-## 9. Reproducibility and evidence
-
-Experiment 04 notebook: `Experiment_04_LargeScale_PoseidonT_Finetuning.ipynb`.
-
-The intended workflow is to clone the pinned Poseidon repository, load the pinned pretrained checkpoint, verify the earlier split fingerprint, acquire the public archives, build the sparse event cache, create disjoint splits, compute training-only statistics, fine-tune with differential learning rates, save checkpoints to durable storage, and evaluate the selected checkpoint without updating it.
-
-The recovered checkpoint files were reported as:
-
-| Artifact | Reported size / status |
-|---|---|
-| `poseidon_best.pt` | 79.62 MiB; epoch 7 |
-| `poseidon_last.pt` | 238.86 MiB; last completed epoch 8 |
-| `poseidon_loss_history.csv` | Eight completed epochs |
-| `normalization.npz`, `event_manifest.csv`, `run_manifest.json` | Present in Google Drive |
-| Dataset cache | Present in Google Drive |
-
-The checkpoints and full original datasets are not bundled here. This research-note package includes the accessible evidence below, preserving the measured results and source configuration wherever available.
-
-| Included artifact | Description |
-|---|---|
-| [Temperature benchmarks](Nuclear_Hydrodynamics_result/data/temperature_benchmarks.csv) | Experiment 02–04 reported aggregate metrics on both evaluation subsets |
-| [Experiment 04 training history](Nuclear_Hydrodynamics_result/data/experiment04_reported_training_history.csv) | Eight completed epochs, recorded validation metrics and learning rates |
-| [Experiment 04 checkpoint summary](Nuclear_Hydrodynamics_result/data/experiment04_reported_checkpoint.json) | Recovered training status and selected checkpoint |
-| [Experiment 03 training history](Nuclear_Hydrodynamics_result/data/experiment03_poseidon_history.csv) | Archived Poseidon-T training and validation curves |
-| [Exp. 02 manifest](Nuclear_Hydrodynamics_result/data/experiment02_run_manifest.json) · [Exp. 03 manifest](Nuclear_Hydrodynamics_result/data/experiment03_run_manifest.json) | Historical run configurations |
-| [Exp. 02 costs](Nuclear_Hydrodynamics_result/data/experiment02_training_cost.csv) · [Exp. 03 costs](Nuclear_Hydrodynamics_result/data/experiment03_training_cost.csv) | Archived training-time measurements |
-| [Exp. 02 latency](Nuclear_Hydrodynamics_result/data/experiment02_inference_latency.csv) · [Exp. 03 latency](Nuclear_Hydrodynamics_result/data/experiment03_inference_latency.csv) | Archived GPU latency measurements |
-| [Exp. 02 paired summary](Nuclear_Hydrodynamics_result/data/experiment02_paired_temperature_summary.json) · [Exp. 03 paired summary](Nuclear_Hydrodynamics_result/data/experiment03_paired_temperature_summary.json) | Archived paired temperature-error comparisons |
-
-Figures are stored in `Nuclear_Hydrodynamics_result/assets/` and supporting files in `Nuclear_Hydrodynamics_result/data/`.
 
 ## References
 
