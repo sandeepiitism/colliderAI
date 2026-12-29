@@ -1,0 +1,3 @@
+model,gpu,batch_size,precision,warmup,repeats,median_ms,p95_ms,mean_ms
+FNO,Tesla T4,1,FP32,10,30,2.4107655000307204,2.704891050086644,2.4746708667028847
+Poseidon-T pretrained,Tesla T4,1,FP32,10,30,57.3246644999017,89.78021274995169,61.67765996666882

@@ -1,0 +1,13 @@
+{
+  "training_events": 5000,
+  "max_epochs": 10,
+  "completed_epochs": 8,
+  "best_checkpoint_epoch": 7,
+  "best_validation_loss": 0.13659252048685,
+  "early_stopping_counter": 1,
+  "training_hours": 3.0019340193958333,
+  "initial_validation_composite_loss": 0.9753358276990743,
+  "initial_validation_temperature_rmse_MeV": 30.135162412203275,
+  "initial_validation_mask_iou": 0.014343510122181704,
+  "source": "User-reported recovered checkpoint and CPU evaluation outputs; not a raw Experiment 04 results archive."
+}

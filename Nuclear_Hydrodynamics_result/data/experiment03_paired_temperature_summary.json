@@ -1,0 +1,9 @@
+{
+  "events": 30,
+  "poseidon_minus_fno_mean_rmse_MeV": 0.47117210882996835,
+  "bootstrap_95pct_interval_MeV": [
+    0.27745141535922774,
+    0.7225181442541669
+  ],
+  "events_poseidon_lower_rmse": 5
+}
